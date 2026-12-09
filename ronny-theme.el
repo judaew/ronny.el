@@ -297,6 +297,12 @@ The theme has to be reloaded after changing anything in this group."
  ;; `(org-code ((t ())))
  ;; `(org-verbatim ((t ())))
 
+ `(org-todo-keyword-faces
+   '(("TODO"     . (:foreground ,ronny-bright-cyan   :weight bold))
+     ("NEXT"     . (:foreground ,ronny-bright-yellow  :weight bold))
+     ("DONE"     . (:foreground ,ronny-bright-green   :weight bold))
+     ("CANCELED" . (:foreground ,ronny-bright-red     :weight bold))))
+
  ;; dired-mode
  `(dired-symlink ((t (:foreground ,ronny-violet :slant italic))))
  `(dired-marked ((t (:foreground ,ronny-bright-green :weight bold))))
