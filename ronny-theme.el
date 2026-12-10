@@ -260,7 +260,7 @@ The theme has to be reloaded after changing anything in this group."
  `(font-lock-doc-face ((t (:inherit font-lock-comment-face))))
  `(font-lock-doc-markup-face ((t (:foreground ,ronny-bright-cyan :slant italic))))
  `(font-lock-escape-face ((t (:foreground ,ronny-bright-red))))
- `(font-lock-keyword-face ((t (:foreground ,ronny-bright-red :weight bold))))
+ `(font-lock-keyword-face ((t (:foreground ,ronny-bright-red))))
  `(font-lock-operator-face ((t (:foreground ,ronny-bright-red))))
  `(font-lock-negation-char-face ((t (:foreground ,ronny-bright-red))))
  `(font-lock-preprocessor-face ((t (:foreground ,ronny-bright-red))))
