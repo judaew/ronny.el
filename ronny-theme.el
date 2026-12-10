@@ -195,7 +195,7 @@ The theme has to be reloaded after changing anything in this group."
  `(fringe ((t (:inherit default)))) ;; if user don't want
  ;; `(fringe ((t (:background ,ronny-black2))))
  `(region ((t (:background "#403D3D"))))
- `(highlight ((t (:foreground ,ronny-background :background ,ronny-yellow))))
+ `(highlight ((t (:foreground ,ronny-yellow :background ,ronny-black3))))
  ;; `(secondary-selection ((t (:background unspecified))))
  `(shadow ((t (:inherit font-lock-comment-face :slant normal))))
  `(tooltip ((t (:foreground "#D6D6D4" :background ,ronny-black2))))
@@ -216,14 +216,14 @@ The theme has to be reloaded after changing anything in this group."
  `(line-number-current-line ((t (:foreground ,ronny-white :background ,ronny-black2))))
 
  ;; Search
- `(isearch ((t (:foreground ,ronny-background :background ,ronny-yellow))))
+ `(isearch ((t (:foreground ,ronny-background :background ,ronny-yellow :weight bold))))
  ;; `(isearch-fail ((t (:background unspecified :foreground unspecified))))
  `(lazy-highlight ((t (:foreground ,ronny-background :background ,ronny-bright-yellow))))
 
  ;; Error, warning, success
  `(error ((t (:foreground ,ronny-bright-red :weight bold))))
  `(warning ((t (:foreground ,ronny-bright-yellow :weight bold))))
- `(success ((t (:foreground ,ronny-green :weight bold))))
+ `(success ((t (:foreground ,ronny-bright-green :weight bold))))
 
  ;; Minibuffer
  `(minibuffer-prompt ((t (:foreground ,ronny-yellow))))
@@ -242,7 +242,7 @@ The theme has to be reloaded after changing anything in this group."
  `(escape-glyph ((t (:foreground ,ronny-gray2))))
 
  ;; Match parentheses
- `(show-paren-match ((t (:foreground ,ronny-background :background ,ronny-yellow))))
+ `(show-paren-match ((t (:foreground ,ronny-bright-red :weight bold))))
  `(show-paren-mismatch ((t (:foreground ,ronny-background :background ,ronny-red))))
 
  ;; Font lock (syntax highlighting)
@@ -260,7 +260,7 @@ The theme has to be reloaded after changing anything in this group."
  `(font-lock-doc-face ((t (:inherit font-lock-comment-face))))
  `(font-lock-doc-markup-face ((t (:foreground ,ronny-bright-cyan :slant italic))))
  `(font-lock-escape-face ((t (:foreground ,ronny-bright-red))))
- `(font-lock-keyword-face ((t (:foreground ,ronny-bright-red))))
+ `(font-lock-keyword-face ((t (:foreground ,ronny-bright-red :weight bold))))
  `(font-lock-operator-face ((t (:foreground ,ronny-bright-red))))
  `(font-lock-negation-char-face ((t (:foreground ,ronny-bright-red))))
  `(font-lock-preprocessor-face ((t (:foreground ,ronny-bright-red))))
