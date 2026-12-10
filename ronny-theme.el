@@ -233,7 +233,7 @@ The theme has to be reloaded after changing anything in this group."
  `(link-visited ((t (:foreground ,ronny-violet :underline t))))
 
  ;; Header line
- `(header-line ((t (:inherit mode-line-inactive))))
+ `(header-line ((t (:inherit mode-line))))
 
  ;; Vertical border
  `(vertical-border ((t (:foreground ,ronny-gray2))))
