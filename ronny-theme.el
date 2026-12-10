@@ -236,7 +236,7 @@ The theme has to be reloaded after changing anything in this group."
  `(show-paren-mismatch ((t (:foreground ,ronny-black :background ,ronny-red))))
 
  ;; Font lock (syntax highlighting)
- `(font-lock-builtin-face ((t (:foreground ,ronny-bright-cyan, :slant italic))))
+ `(font-lock-builtin-face ((t (:foreground ,ronny-bright-cyan :slant italic))))
  ;; TODO: this original monokai color, make var
  ;;`(font-lock-comment-face ((t (:foreground "#75715E" :slant italic))))
  `(font-lock-comment-face ((t (:foreground "#7E8E91" :slant italic))))
@@ -258,7 +258,6 @@ The theme has to be reloaded after changing anything in this group."
  `(font-lock-regexp-grouping-backslash ((t (:foreground ,ronny-bright-red))))
  `(font-lock-string-face ((t (:foreground ,ronny-bright-yellow))))
  `(font-lock-type-face ((t (:foreground ,ronny-bright-cyan))))
- `(font-lock-variable-name-face ((t (:foreground ,ronny-yellow))))
  `(font-lock-warning-face ((t (:foreground ,ronny-bright-red))))
  `(font-lock-function-call-face ((t (:foreground ,ronny-bright-green))))
  `(font-lock-function-name-face ((t (:foreground ,ronny-bright-green))))
