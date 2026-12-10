@@ -37,7 +37,7 @@
 The theme has to be reloaded after changing anything in this group."
   :group 'faces)
 
-(defcustom ronny-black "#1B1D1E"
+(defcustom ronny-black "#818A8E"
   "ANSI 0 - black."
   :type 'string
   :group 'ronny)
@@ -57,12 +57,12 @@ The theme has to be reloaded after changing anything in this group."
   :type 'string
   :group 'ronny)
 
-(defcustom ronny-blue "#266C98"
+(defcustom ronny-blue "#3390CB"
   "ANSI 4 - blue."
   :type 'string
   :group 'ronny)
 
-(defcustom ronny-purple "#AC0CB1"
+(defcustom ronny-purple "#EA21F0"
   "ANSI 5 - purple."
   :type 'string
   :group 'ronny)
@@ -77,7 +77,7 @@ The theme has to be reloaded after changing anything in this group."
   :type 'string
   :group 'ronny)
 
-(defcustom ronny-bright-black "#808080"
+(defcustom ronny-bright-black "#9A9A9A"
   "ANSI 8 - bright black."
   :type 'string
   :group 'ronny)
@@ -97,12 +97,12 @@ The theme has to be reloaded after changing anything in this group."
   :type 'string
   :group 'ronny)
 
-(defcustom ronny-bright-blue "#7070F0"
+(defcustom ronny-bright-blue "#9090F3"
   "ANSI 12 - bright blue."
   :type 'string
   :group 'ronny)
 
-(defcustom ronny-bright-purple "#D63AE1"
+(defcustom ronny-bright-purple "#E06CE9"
   "ANSI 13 - bright purple."
   :type 'string
   :group 'ronny)
@@ -147,6 +147,16 @@ The theme has to be reloaded after changing anything in this group."
   :type 'string
   :group 'ronny)
 
+(defcustom ronny-background "#1B1D1E"
+  "Theme background and darkest UI color."
+  :type 'string
+  :group 'ronny)
+
+(defcustom ronny-dim "#808080"
+  "Dim gray for inactive UI elements."
+  :type 'string
+  :group 'ronny)
+
 (defcustom ronny-heading1-color "#FD971F" ;; ,ronny-yellow
   "Color for level 1 headings."
   :type 'string
@@ -172,7 +182,7 @@ The theme has to be reloaded after changing anything in this group."
   :type 'string
   :group 'ronny)
 
-(defcustom ronny-heading6-color "#7070F0" ;; ,ronny-bright-blue
+(defcustom ronny-heading6-color "#9090F3" ;; ,ronny-bright-blue
   "Color for level 6 headings."
   :type 'string
   :group 'ronny)
@@ -180,19 +190,19 @@ The theme has to be reloaded after changing anything in this group."
 (custom-theme-set-faces
  'ronny
  ;; Basic faces
- `(default ((t (:foreground ,ronny-white :background ,ronny-black))))
+ `(default ((t (:foreground ,ronny-white :background ,ronny-background))))
  `(cursor ((t (:foreground ,ronny-white :background ,ronny-bright-red))))
  `(fringe ((t (:inherit default)))) ;; if user don't want
  ;; `(fringe ((t (:background ,ronny-black2))))
  `(region ((t (:background "#403D3D"))))
- `(highlight ((t (:foreground ,ronny-black :background ,ronny-yellow))))
+ `(highlight ((t (:foreground ,ronny-background :background ,ronny-yellow))))
  ;; `(secondary-selection ((t (:background unspecified))))
  `(shadow ((t (:inherit font-lock-comment-face :slant normal))))
  `(tooltip ((t (:foreground "#D6D6D4" :background ,ronny-black2))))
 
  ;; Mode line
  `(mode-line ((t (:foreground ,ronny-bright-white :background ,ronny-black3 :box unspecified))))
- `(mode-line-inactive ((t (:foreground ,ronny-bright-black :background "#171819" :box unspecified))))
+ `(mode-line-inactive ((t (:foreground ,ronny-dim :background "#171819" :box unspecified))))
  `(mode-line-buffer-id ((t (:weight bold))))
 
  ;; Menu (this line: File Edit Options Buffers Help)
@@ -206,9 +216,9 @@ The theme has to be reloaded after changing anything in this group."
  `(line-number-current-line ((t (:foreground ,ronny-white :background ,ronny-black2))))
 
  ;; Search
- `(isearch ((t (:foreground ,ronny-black :background ,ronny-yellow))))
+ `(isearch ((t (:foreground ,ronny-background :background ,ronny-yellow))))
  ;; `(isearch-fail ((t (:background unspecified :foreground unspecified))))
- `(lazy-highlight ((t (:foreground ,ronny-black :background ,ronny-bright-yellow))))
+ `(lazy-highlight ((t (:foreground ,ronny-background :background ,ronny-bright-yellow))))
 
  ;; Error, warning, success
  `(error ((t (:foreground ,ronny-bright-red :weight bold))))
@@ -232,8 +242,8 @@ The theme has to be reloaded after changing anything in this group."
  `(escape-glyph ((t (:foreground ,ronny-gray2))))
 
  ;; Match parentheses
- `(show-paren-match ((t (:foreground ,ronny-black :background ,ronny-yellow))))
- `(show-paren-mismatch ((t (:foreground ,ronny-black :background ,ronny-red))))
+ `(show-paren-match ((t (:foreground ,ronny-background :background ,ronny-yellow))))
+ `(show-paren-mismatch ((t (:foreground ,ronny-background :background ,ronny-red))))
 
  ;; Font lock (syntax highlighting)
  `(font-lock-builtin-face ((t (:foreground ,ronny-bright-cyan :slant italic))))
@@ -275,11 +285,11 @@ The theme has to be reloaded after changing anything in this group."
  `(outline-6 ((t (:foreground ,ronny-heading6-color))))
 
  ;; Tab line
- `(tab-line-tab ((t (:foreground ,ronny-bright-white :background ,ronny-black))))
+ `(tab-line-tab ((t (:foreground ,ronny-bright-white :background ,ronny-background))))
  `(tab-line-tab-current ((t (:inherit tab-line-tab))))
  `(tab-line-tab-inactive ((t (:foreground ,ronny-white :background ,ronny-black3))))
  ;; Tab bar
- `(tab-bar-tab ((t (:foreground ,ronny-bright-white :background ,ronny-black))))
+ `(tab-bar-tab ((t (:foreground ,ronny-bright-white :background ,ronny-background))))
  `(tab-bar-tab-inactive ((t (:foreground ,ronny-white :background ,ronny-black3))))
  `(tab-bar-tab-highlight ((t (:foreground ,ronny-white :background ,ronny-black2 :box (:line-width 1 :style released-button)))))
 
@@ -322,13 +332,13 @@ The theme has to be reloaded after changing anything in this group."
  ;; Eglot/Flymake (LSP)
  `(flymake-error ((t (:underline (:style wave :color ,ronny-bright-red)))))
  `(flymake-warning ((t (:underline (:style wave :color ,ronny-bright-yellow)))))
- `(flymake-note ((t (:underline (:style wave :color ,ronny-bright-black)))))
+ `(flymake-note ((t (:underline (:style wave :color ,ronny-dim)))))
  `(eglot-mode-line ((t  (:foreground ,ronny-yellow))))
 
  ;; TODO: Dape (debugging)
 
  ;; ansi-color <- term <- vterm
- `(ansi-color-black ((t (:foreground ,ronny-black :background ,ronny-black))))
+ `(ansi-color-black ((t (:foreground ,ronny-black :background ,ronny-background))))
  `(ansi-color-bright-black ((t (:foreground ,ronny-bright-black :background ,ronny-bright-black))))
  `(ansi-color-red ((t (:foreground ,ronny-red :background ,ronny-red))))
  `(ansi-color-bright-red ((t (:foreground ,ronny-bright-red :background ,ronny-bright-red))))
@@ -371,7 +381,7 @@ The theme has to be reloaded after changing anything in this group."
  `(magit-diffstat-removed ((t (:foreground ,ronny-red))))
  ;; diff-hl
  `(diff-hl-delete ((t (:foreground ,ronny-bright-red :background ,ronny-bright-red))))
- `(diff-hl-change ((t (:foreground ,ronny-bright-black :background ,ronny-bright-black))))
+ `(diff-hl-change ((t (:foreground ,ronny-dim :background ,ronny-dim))))
  `(diff-hl-insert ((t (:foreground ,ronny-green :background ,ronny-green))))
 
  ;; Jinx (spell checking)
