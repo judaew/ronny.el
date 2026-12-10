@@ -37,7 +37,7 @@
 The theme has to be reloaded after changing anything in this group."
   :group 'faces)
 
-(defcustom ronny-black "#818A8E"
+(defcustom ronny-black "#1B1D1E"
   "ANSI 0 - black."
   :type 'string
   :group 'ronny)
@@ -147,7 +147,7 @@ The theme has to be reloaded after changing anything in this group."
   :type 'string
   :group 'ronny)
 
-(defcustom ronny-background "#1B1D1E"
+(defcustom ronny-background ronny-black
   "Theme background and darkest UI color."
   :type 'string
   :group 'ronny)
@@ -157,32 +157,32 @@ The theme has to be reloaded after changing anything in this group."
   :type 'string
   :group 'ronny)
 
-(defcustom ronny-heading1-color "#FD971F" ;; ,ronny-yellow
+(defcustom ronny-heading1-color ronny-yellow
   "Color for level 1 headings."
   :type 'string
   :group 'ronny)
 
-(defcustom ronny-heading2-color "#66D9EF" ;; ,ronny-bright-cyan
+(defcustom ronny-heading2-color ronny-bright-cyan
   "Color for level 2 headings."
   :type 'string
   :group 'ronny)
 
-(defcustom ronny-heading3-color "#A6E22E" ;; ,ronny-bright-green
+(defcustom ronny-heading3-color ronny-bright-green
   "Color for level 3 headings."
   :type 'string
   :group 'ronny)
 
-(defcustom ronny-heading4-color "#F92672" ;; ,ronny-bright-red
+(defcustom ronny-heading4-color ronny-bright-red
   "Color for level 4 headings."
   :type 'string
   :group 'ronny)
 
-(defcustom ronny-heading5-color "#CEB3FF" ;; ,ronny-bright-violet
+(defcustom ronny-heading5-color ronny-bright-violet
   "Color for level 5 headings."
   :type 'string
   :group 'ronny)
 
-(defcustom ronny-heading6-color "#9090F3" ;; ,ronny-bright-blue
+(defcustom ronny-heading6-color ronny-bright-blue
   "Color for level 6 headings."
   :type 'string
   :group 'ronny)
@@ -196,7 +196,7 @@ The theme has to be reloaded after changing anything in this group."
  ;; `(fringe ((t (:background ,ronny-black2))))
  `(region ((t (:background "#403D3D"))))
  `(highlight ((t (:foreground ,ronny-yellow :background ,ronny-black3))))
- ;; `(secondary-selection ((t (:background unspecified))))
+ `(secondary-selection ((t (:foreground ,ronny-bright-violet :background "#2E2742"))))
  `(shadow ((t (:inherit font-lock-comment-face :slant normal))))
  `(tooltip ((t (:foreground "#D6D6D4" :background ,ronny-black2))))
 
@@ -217,7 +217,7 @@ The theme has to be reloaded after changing anything in this group."
 
  ;; Search
  `(isearch ((t (:foreground ,ronny-background :background ,ronny-yellow :weight bold))))
- ;; `(isearch-fail ((t (:background unspecified :foreground unspecified))))
+ `(isearch-fail ((t (:foreground ,ronny-background :background ,ronny-bright-red :weight bold))))
  `(lazy-highlight ((t (:foreground ,ronny-background :background ,ronny-bright-yellow))))
 
  ;; Error, warning, success
@@ -233,7 +233,7 @@ The theme has to be reloaded after changing anything in this group."
  `(link-visited ((t (:foreground ,ronny-violet :underline t))))
 
  ;; Header line
- `(header-line ((t (:inherit mode-line))))
+ `(header-line ((t (:inherit mode-line-inactive))))
 
  ;; Vertical border
  `(vertical-border ((t (:foreground ,ronny-gray2))))
@@ -338,7 +338,7 @@ The theme has to be reloaded after changing anything in this group."
  ;; TODO: Dape (debugging)
 
  ;; ansi-color <- term <- vterm
- `(ansi-color-black ((t (:foreground ,ronny-black :background ,ronny-background))))
+ `(ansi-color-black ((t (:foreground ,ronny-black :background ,ronny-black))))
  `(ansi-color-bright-black ((t (:foreground ,ronny-bright-black :background ,ronny-bright-black))))
  `(ansi-color-red ((t (:foreground ,ronny-red :background ,ronny-red))))
  `(ansi-color-bright-red ((t (:foreground ,ronny-bright-red :background ,ronny-bright-red))))
@@ -365,8 +365,41 @@ The theme has to be reloaded after changing anything in this group."
 
  ;; TODO: Avy/Ace-window (navigation)
 
- ;; TODO:
- ;; - diff-added, diff-removed, ...
+ ;; Diff
+ `(diff-header ((t (:foreground ,ronny-white :background ,ronny-black3 :extend t))))
+ `(diff-file-header ((t (:foreground ,ronny-bright-white :background ,ronny-black3 :weight bold :extend t))))
+ `(diff-index ((t (:inherit diff-file-header))))
+ `(diff-hunk-header ((t (:inherit diff-header :foreground ,ronny-yellow :weight bold))))
+ `(diff-function ((t (:inherit diff-header :foreground ,ronny-gray))))
+ `(diff-added ((t (:foreground ,ronny-green :background "#1C2610" :extend t))))
+ `(diff-removed ((t (:foreground ,ronny-red :background "#2D1418" :extend t))))
+ `(diff-changed ((t (:foreground ,ronny-yellow :background "#2A2410" :extend t))))
+ `(diff-context ((t (:foreground ,ronny-gray :extend t))))
+ `(diff-refine-added ((t (:foreground ,ronny-bright-green :background "#3A5212" :weight bold :extend t))))
+ `(diff-refine-removed ((t (:foreground "#FF8FB0" :background "#571C28" :weight bold :extend t))))
+ `(diff-refine-changed ((t (:foreground ,ronny-bright-yellow :background "#54470F" :weight bold :extend t))))
+ `(diff-refined-added ((t (:inherit diff-refine-added))))
+ `(diff-refined-removed ((t (:inherit diff-refine-removed))))
+ `(diff-refined-changed ((t (:inherit diff-refine-changed))))
+
+ ;; Ediff
+ `(ediff-even-diff-A ((t (:foreground ,ronny-green :background "#1C2610" :extend t))))
+ `(ediff-odd-diff-A ((t (:foreground ,ronny-green :background "#26340F" :extend t))))
+ `(ediff-current-diff-A ((t (:foreground ,ronny-bright-green :background "#26340F" :weight bold :extend t))))
+ `(ediff-fine-diff-A ((t (:foreground ,ronny-bright-green :background "#3A5212" :weight bold :extend t))))
+ `(ediff-even-diff-B ((t (:foreground ,ronny-red :background "#2D1418" :extend t))))
+ `(ediff-odd-diff-B ((t (:foreground "#FF366B" :background "#3A1B21" :extend t))))
+ `(ediff-current-diff-B ((t (:foreground "#FA5792" :background "#3A1B21" :weight bold :extend t))))
+ `(ediff-fine-diff-B ((t (:foreground "#FF8FB0" :background "#571C28" :weight bold :extend t))))
+ `(ediff-even-diff-C ((t (:foreground ,ronny-yellow :background "#2A2410" :extend t))))
+ `(ediff-odd-diff-C ((t (:foreground ,ronny-yellow :background "#383014" :extend t))))
+ `(ediff-current-diff-C ((t (:foreground ,ronny-bright-yellow :background "#383014" :weight bold :extend t))))
+ `(ediff-fine-diff-C ((t (:foreground ,ronny-bright-yellow :background "#54470F" :weight bold :extend t))))
+ `(ediff-even-diff-Ancestor ((t (:foreground ,ronny-violet :background "#241E33" :extend t))))
+ `(ediff-odd-diff-Ancestor ((t (:foreground ,ronny-violet :background "#2E2742" :extend t))))
+ `(ediff-current-diff-Ancestor ((t (:foreground ,ronny-bright-violet :background "#2E2742" :weight bold :extend t))))
+ `(ediff-fine-diff-Ancestor ((t (:foreground ,ronny-bright-violet :background "#3D3260" :weight bold :extend t))))
+
  ;; magit
  `(magit-branch-remote ((t (:foreground ,ronny-green))))
  `(magit-branch-local ((t (:foreground ,ronny-bright-cyan))))
